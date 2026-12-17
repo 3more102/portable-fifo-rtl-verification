@@ -52,3 +52,17 @@ pseudorandom traffic and a complete drain. A mismatch stops the run with
 These counts are from the balanced run before the separate reset-flush case.
 These are behavioral simulation results, not formal proof, FPGA synthesis,
 timing closure, or validation for crossing clock domains.
+
+## Exhaustive short control traces
+
+`make test-traces` independently checks 78,125 seven-step traces at each depth
+1–5 (2,734,375 enumerated steps total, excluding reset setup and final drains).
+Each step chooses idle, send, receive, both, or reset. A blocked producer holds
+its input until acceptance or reset. An independent shifting queue checks both
+handshake signals and the valid output word before and after the clock edge.
+Each trace starts from reset, then drains and verifies the FIFO is empty.
+
+The suite detects locally injected failures that (1) refuse replacements on a
+full FIFO and (2) remove reset masking from output valid. Exhaustiveness
+applies only to this bounded control alphabet, one deterministic payload
+pattern, and the five simulated depths. It is not a formal proof.
