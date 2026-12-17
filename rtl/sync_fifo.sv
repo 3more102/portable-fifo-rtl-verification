@@ -15,6 +15,17 @@ module sync_fifo #(
     input  logic             out_ready,
     output logic [WIDTH-1:0] out_data
 );
+    // Illegal parameters can produce legal-looking reversed ranges in
+    // SystemVerilog. Diagnose them instead of simulating a nonfunctional FIFO.
+    generate
+        if (WIDTH <= 0) begin : invalid_width
+            initial $fatal(1, "sync_fifo: WIDTH must be positive (got %0d)", WIDTH);
+        end
+        if (DEPTH <= 0) begin : invalid_depth
+            initial $fatal(1, "sync_fifo: DEPTH must be positive (got %0d)", DEPTH);
+        end
+    endgenerate
+
     localparam int PTR_W = DEPTH > 1 ? $clog2(DEPTH) : 1;
     localparam int COUNT_W = DEPTH > 1 ? $clog2(DEPTH + 1) : 1;
     localparam logic [PTR_W-1:0] LAST_ADDR = PTR_W'(DEPTH - 1);

@@ -14,7 +14,8 @@ shifting reference queue and checks ready, valid, and ordered data every cycle.
 - Hold a pending input stable while `in_ready` is low. When the consumer stalls,
   the FIFO holds its valid output until accepted.
 - Active-low synchronous reset discards pending items. Reset masks the two
-  handshake outputs. Parameters `WIDTH` and `DEPTH` must be positive.
+  handshake outputs. Parameters `WIDTH` and `DEPTH` must be positive; invalid
+  overrides terminate simulation at time zero with a parameter-specific diagnostic.
 
 ## Run locally
 
@@ -25,7 +26,10 @@ Verified locally with Icarus Verilog 12.0.
 make test
 ```
 
-This compiles and runs the same testbench with depths 1, 3 and 4. To run only
+This compiles and runs the same testbench with depths 1, 3 and 4. It also runs
+`make test-params`: zero/negative width and depth must fail with the expected
+diagnostic, and legal widths 1 and 33 preserve their highest data bit across a
+transfer. To run only
 the non-power-of-two configuration without Make:
 
 ```sh
