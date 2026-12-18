@@ -37,7 +37,9 @@ vvp build/fifo-3
 
 Each configuration tests an empty read attempt, full/backpressure behavior,
 full simultaneous enqueue/dequeue, repeated pointer wrap, and a reset that
-flushes a queued item. Directed cases are followed by 600 cycles of seeded
+flushes a queued item. A reset pulse entirely between rising edges must mask
+both handshakes without discarding the queued words or changing their order.
+Directed cases are followed by 600 cycles of seeded
 pseudorandom traffic and a complete drain. A mismatch stops the run with
 `$fatal`. Positive runs print two PASS lines per depth.
 
