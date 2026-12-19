@@ -66,3 +66,12 @@ The suite detects locally injected failures that (1) refuse replacements on a
 full FIFO and (2) remove reset masking from output valid. Exhaustiveness
 applies only to this bounded control alphabet, one deterministic payload
 pattern, and the five simulated depths. It is not a formal proof.
+
+## Full-width payload coverage
+
+Run `sh tests/test_payload_widths.sh` to check widths 1, 17, 33 and 65 at
+depths 1 and 3. Walking one and walking zero patterns verify each lane
+independently during full stalls, full replacements and complete drains.
+This separates payload-width coverage from the fixed-width trace suite.
+It catches a deliberately truncated (16-bit) datapath that the 16-bit
+suite cannot observe. This is behavioral simulation only.
